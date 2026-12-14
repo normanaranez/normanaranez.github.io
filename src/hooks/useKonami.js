@@ -1,0 +1,20 @@
+import { useEffect } from 'react'
+
+const SEQUENCE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
+
+/** Calls onUnlock when the Konami code is typed anywhere on the page. */
+export function useKonami(onUnlock) {
+  useEffect(() => {
+    let index = 0
+    const onKey = (e) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
+      index = key === SEQUENCE[index] ? index + 1 : key === SEQUENCE[0] ? 1 : 0
+      if (index === SEQUENCE.length) {
+        index = 0
+        onUnlock()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onUnlock])
+}

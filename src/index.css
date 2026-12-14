@@ -1,0 +1,133 @@
+/*
+  Layer order: GridWise ships its own precompiled Tailwind utilities. Putting them in a
+  `gridwise` layer between base and utilities keeps the grid styled while making sure
+  this site's utilities (including responsive ones like lg:flex-row) always win.
+*/
+@layer theme, base, gridwise, components, utilities;
+@import "tailwindcss";
+@import "@gridwise/react/styles.css" layer(gridwise);
+
+/* Dark mode is driven by a `dark` class on <html> (set by useTheme + the inline script in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Color system — "query result" palette.
+  Cool grey paper like an empty spreadsheet, ink-navy text, and one cobalt accent
+  borrowed from a data-grid range selection. Semantic tokens switch with the theme,
+  so components write `bg-paper text-ink` once instead of pairing every class with `dark:`.
+*/
+:root {
+  --paper: #edf0f4;
+  --sheet: #ffffff;
+  --ink: #10141c;
+  --ink-soft: #485061;
+  --rule: #cdd3dd;
+  --accent: #2a44f0;
+  --accent-ink: #ffffff;
+  --accent-wash: rgb(42 68 240 / 0.09);
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #121722;
+  --sheet: #192030;
+  --ink: #e8ecf4;
+  --ink-soft: #a0a9bb;
+  --rule: #2d3548;
+  --accent: #8a9dff;
+  --accent-ink: #0d1120;
+  --accent-wash: rgb(138 157 255 / 0.12);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+}
+
+@theme {
+  /* Archivo has a width axis (62–125). Headlines use it like a resizable column. */
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale (ratio ~1.25, body 17px) */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-lede: clamp(1.1875rem, 1.05rem + 0.6vw, 1.375rem);
+  --text-lede--line-height: 1.5;
+  --text-section: clamp(2.5rem, 1.6rem + 4.2vw, 5rem);
+  --text-section--line-height: 0.95;
+  --text-display: clamp(3.25rem, 1.2rem + 10.5vw, 10rem);
+  --text-display--line-height: 0.86;
+
+  /* Spacing tokens for section rhythm */
+  --spacing-section: clamp(5rem, 3.5rem + 6vw, 9rem);
+  --spacing-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-caret: caret 1s steps(1) infinite;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes caret {
+    50% { opacity: 0; }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper font-sans text-body text-ink antialiased;
+    font-variation-settings: "wdth" 100;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Font width axis helpers (Tailwind has no utility for variable axes). @utility makes them work with variants like sm:. */
+@utility wdth-condensed { font-variation-settings: "wdth" 70; }
+@utility wdth-normal { font-variation-settings: "wdth" 100; }
+@utility wdth-expanded { font-variation-settings: "wdth" 125; }
+
+/* Spreadsheet cell grid used behind the hero (cells are 96 × 36). */
+@utility bg-cells {
+  background-image:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 96px 36px;
+}
