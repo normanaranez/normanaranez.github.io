@@ -93,6 +93,7 @@ export const skills = [
   { name: 'Database-first development', category: 'Database', projects: ['go-multi-tenancy'] },
   { name: 'Functions, stored procedures, triggers, views', category: 'Database', projects: [] },
   { name: 'Query optimization & indexing', category: 'Database', projects: [] },
+  { name: 'Microsoft SQL Server (MSSQL)', category: 'Database', projects: [] }, // ADDED: RedView
   { name: 'Prisma', category: 'Database', projects: ['discord-clone'] }, // ADDED: from the discord-clone repo
   // Backend
   { name: 'Node.js', category: 'Backend', projects: ['nestjs-production', 'discord-clone'] },
@@ -102,11 +103,14 @@ export const skills = [
   { name: 'Go', category: 'Backend', projects: ['go-multi-tenancy'] },
   { name: 'Python', category: 'Backend', projects: ['recipe-api'] },
   { name: 'Laravel', category: 'Backend', projects: [] }, // ADDED: from LinkedIn
+  { name: 'ASP.NET Core', category: 'Backend', projects: [] }, // ADDED: RedView
   { name: 'Java', category: 'Backend', projects: [] }, // ADDED: from LinkedIn
   { name: 'Django REST Framework', category: 'Backend', projects: ['recipe-api'] }, // ADDED: TODO confirm recipe-app-api uses DRF
   // Frontend
   { name: 'React', category: 'Frontend', projects: ['gridwise', 'discord-clone'] },
   { name: 'TypeScript', category: 'Frontend', projects: ['gridwise', 'nestjs-production', 'discord-clone'] },
+  { name: 'Vue', category: 'Frontend', projects: [] }, // ADDED: HP Outsourcing
+  { name: 'Material UI', category: 'Frontend', projects: [] }, // ADDED: RedView
   { name: 'Next.js', category: 'Frontend', projects: ['discord-clone'] }, // ADDED
   { name: 'Tailwind CSS', category: 'Frontend', projects: ['gridwise', 'discord-clone'] }, // ADDED
   { name: 'TanStack Table & Virtual', category: 'Frontend', projects: ['gridwise'] }, // ADDED
@@ -114,6 +118,7 @@ export const skills = [
   { name: 'WordPress', category: 'Frontend', projects: ['vagpress'] }, // ADDED: from LinkedIn
   // API & Architecture
   { name: 'RESTful API design & integration', category: 'API & Architecture', projects: ['nestjs-production', 'recipe-api'] },
+  { name: 'GraphQL', category: 'API & Architecture', projects: [] }, // ADDED: RedView
   { name: 'Modular, scalable, upgrade-safe codebases', category: 'API & Architecture', projects: ['gridwise'] },
   { name: 'Clean architecture & microservices', category: 'API & Architecture', projects: ['go-multi-tenancy'] },
   { name: 'Error handling, validation, logging', category: 'API & Architecture', projects: ['nestjs-production'] },
@@ -281,8 +286,8 @@ export const experience = [
     type: 'Full-time',
     location: 'North Sydney, NSW', // TODO: add "(remote)" if you work remotely
     // LinkedIn has no description for this role.
-    body: 'Build extensions for RedView’s legal software, working across React frontends and Node.js services.', // TODO: confirm and add a concrete result
-    tags: ['React', 'Node.js'], // TODO: LinkedIn lists 3 more skills for this role
+    body: 'Build extensions for RedView’s legal software: React and TypeScript frontends with Material UI, GraphQL and Node.js services, and ASP.NET Core APIs on Microsoft SQL Server.', // TODO: add a concrete result
+    tags: ['React', 'TypeScript', 'Material UI', 'GraphQL', 'Node.js', 'ASP.NET Core', 'MSSQL'],
     todo: false,
   },
   {
@@ -295,7 +300,7 @@ export const experience = [
     // different language for development such as wordpress, magento, different platform mobile application."
     // REWRITTEN:
     body: 'Designed, built and fixed client websites and apps at an outsourcing company, across Laravel, WordPress, Magento and cross-platform mobile.',
-    tags: ['SQL', 'Laravel', 'WordPress', 'Magento'], // TODO: LinkedIn shows 4 more skills; WordPress/Magento taken from the description
+    tags: ['SQL', 'Laravel', 'Vue', 'Node.js', 'WordPress', 'Magento'],
     todo: false,
   },
   {
