@@ -8,7 +8,8 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 
 /*
   Live demo of @gridwise/react, using the API from the README Quick start:
-  columns (TanStack column defs + `meta`), data, getRowId, height, selectionMode, checkboxSelection.
+  columns (TanStack column defs + `meta`), data, getRowId, height, fitColumns, selectionMode, checkboxSelection.
+  With fitColumns, each column's `size` acts as its share of the grid's width.
   Lazy-loaded so the grid and its stylesheet only download when the demo scrolls into view.
 */
 
@@ -47,19 +48,23 @@ const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 })
 
 // Defined outside the component so they stay stable (as the README recommends).
+// With fitColumns, `size` sets each column's share of the width and `minSize` stops
+// columns shrinking past readable on phones (the grid scrolls sideways instead).
 const columns = [
-  { accessorKey: 'symbol', header: 'Symbol', size: 110 },
-  { accessorKey: 'sector', header: 'Sector', size: 120, meta: { filterType: 'set' } },
+  { accessorKey: 'symbol', header: 'Symbol', size: 110, minSize: 90 },
+  { accessorKey: 'sector', header: 'Sector', size: 120, minSize: 100, meta: { filterType: 'set' } },
   {
     accessorKey: 'price',
     header: 'Price',
     size: 120,
+    minSize: 100,
     meta: { dataType: 'number', align: 'right', valueFormatter: (v) => money.format(v) },
   },
   {
     accessorKey: 'change',
     header: 'Change',
     size: 110,
+    minSize: 100,
     meta: { dataType: 'number', align: 'right' },
     cell: (info) => {
       const v = info.getValue()
@@ -75,6 +80,7 @@ const columns = [
     accessorKey: 'volume',
     header: 'Volume',
     size: 110,
+    minSize: 90,
     meta: { dataType: 'number', align: 'right', valueFormatter: (v) => compact.format(v) },
   },
 ]
@@ -164,6 +170,7 @@ export default function GridwiseDemo() {
           data={rows}
           getRowId={(row) => row.id}
           height={380}
+          fitColumns
           selectionMode="multiple"
           checkboxSelection
           showToolbar

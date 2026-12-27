@@ -63,7 +63,7 @@ export const about = {
   story: [
     'I build clean, scalable, production-ready web applications, and I start every one with the database.',
     'Before I write an endpoint or a component, I model the data: tables, constraints, indexes, and the functions, procedures, triggers and views that keep it correct. When the data is right, the API is simpler, the frontend has less to work around, and the app holds up under real business use.',
-    'What I care about most is performance, code the next developer can maintain, and work that has a measurable effect on the business. Lately that has meant GridWise, an open-source data grid for React that renders 10,000 live rows at 60 fps.',
+    'What I care about most is performance, code the next developer can maintain, and work that has a measurable effect on the business. Lately that has meant GridWise, an open-source data grid for React, Vue, Svelte and Angular that renders 10,000 live rows at 60 fps.',
   ],
   // Original "What I Do Best" list, kept word for word.
   whatIDoBest: [
@@ -77,7 +77,7 @@ export const about = {
   stats: [
     { value: 11, suffix: '', label: 'years building software' }, // Since Nov 2015 (first role on LinkedIn)
     { value: 24, suffix: '', label: 'public repositories' }, // ADDED: from GitHub, December 2026
-    { value: 1, suffix: '', label: 'npm package published' }, // @gridwise/react
+    { value: 4, suffix: '', label: 'npm packages published' }, // @gridwise/react, vue, svelte, angular
     { value: 12000, suffix: '', label: 'cell updates a second in the GridWise demo' }, // From the GridWise README
   ],
 }
@@ -109,7 +109,9 @@ export const skills = [
   // Frontend
   { name: 'React', category: 'Frontend', projects: ['gridwise', 'discord-clone'] },
   { name: 'TypeScript', category: 'Frontend', projects: ['gridwise', 'nestjs-production', 'discord-clone'] },
-  { name: 'Vue', category: 'Frontend', projects: [] }, // ADDED: HP Outsourcing
+  { name: 'Vue', category: 'Frontend', projects: ['gridwise'] }, // ADDED: HP Outsourcing, @gridwise/vue
+  { name: 'Svelte', category: 'Frontend', projects: ['gridwise'] }, // ADDED: @gridwise/svelte
+  { name: 'Angular', category: 'Frontend', projects: ['gridwise'] }, // ADDED: @gridwise/angular
   { name: 'Material UI', category: 'Frontend', projects: [] }, // ADDED: RedView
   { name: 'Next.js', category: 'Frontend', projects: ['discord-clone'] }, // ADDED
   { name: 'Tailwind CSS', category: 'Frontend', projects: ['gridwise', 'discord-clone'] }, // ADDED
@@ -133,37 +135,48 @@ export const whyHireMe = [
   { title: 'Reliable communication', body: 'Clear updates and realistic timelines.' },
 ]
 
-// ADDED: everything about GridWise comes from the package README on npm (v1.3.1).
+// ADDED: everything about GridWise comes from the package READMEs on npm
+// (@gridwise/react 4.15, @gridwise/vue 2.15, @gridwise/svelte 1.8, @gridwise/angular 1.9).
+const gwBadges = (pkg, repo) => [
+  { src: `https://img.shields.io/npm/v/${pkg}`, alt: 'npm version' },
+  { src: `https://img.shields.io/npm/dw/${pkg}`, alt: 'npm weekly downloads' },
+  { src: `https://img.shields.io/npm/l/${pkg}`, alt: 'License: MIT' },
+  { src: `https://img.shields.io/github/stars/normanaranez/${repo}`, alt: 'GitHub stars' },
+]
+const gwLinks = (pkg, repo) => ({
+  npm: `https://www.npmjs.com/package/${pkg}`,
+  github: `https://github.com/normanaranez/${repo}`,
+  docs: `https://normanaranez.github.io/${repo}/`,
+})
+
 export const featuredProject = {
   id: 'gridwise',
   name: 'GridWise',
-  packageName: '@gridwise/react',
-  type: 'Published package',
+  type: 'Published packages',
   summary:
-    'An AG Grid-style data grid for React, built on TanStack Table, TanStack Virtual and Tailwind CSS. It ships a batteries-included <DataGrid> and a headless entry point for fully custom UIs.',
+    'An AG Grid-style data grid for React, Vue, Svelte and Angular, built on TanStack Table, TanStack Virtual and Tailwind CSS. Each package ships a batteries-included <DataGrid> with the same column API and a precompiled stylesheet, so apps don’t need Tailwind.',
   problem:
     'The grid features teams actually need, like row grouping, tree data, set filters, Excel export and cell range selection, sit behind paid tiers in AG Grid and MUI X.',
   features: [
     'Row and column virtualization: 10,000 live rows at 60 fps',
     'Sorting, set/date/number filters, grouping, tree data and master-detail',
     'Cell editing, range selection, clipboard, CSV and Excel export',
-    'Theme tokens with light/dark mode and presets for Material, Ant Design, shadcn/ui and more',
+    'Columns that size to fit the grid, plus theme tokens with light/dark mode and presets for Material, Ant Design, shadcn/ui and more',
   ],
-  tech: ['React', 'TypeScript', 'TanStack Table', 'TanStack Virtual', 'Tailwind CSS', 'dnd-kit'],
-  install: 'npm install @gridwise/react',
-  links: {
-    npm: 'https://www.npmjs.com/package/@gridwise/react',
-    github: 'https://github.com/normanaranez/react-gridwise',
-    docs: 'https://normanaranez.github.io/react-gridwise/',
-  },
-  badges: [
-    { src: 'https://img.shields.io/npm/v/@gridwise/react', alt: 'npm version' },
-    { src: 'https://img.shields.io/npm/dw/@gridwise/react', alt: 'npm weekly downloads' },
-    { src: 'https://img.shields.io/npm/l/@gridwise/react', alt: 'License: MIT' },
-    { src: 'https://img.shields.io/github/stars/normanaranez/react-gridwise', alt: 'GitHub stars' },
-  ],
-  // Adapted from the README "Quick start" (TypeScript types removed).
-  snippet: `import { DataGrid } from '@gridwise/react';
+  tech: ['React', 'Vue', 'Svelte', 'Angular', 'TypeScript', 'TanStack Table', 'TanStack Virtual', 'Tailwind CSS'],
+
+  // One entry per framework. The tabs on the featured card switch between them.
+  // Snippets are adapted from each README's "Quick start", with fitColumns turned on.
+  packages: [
+    {
+      framework: 'React',
+      packageName: '@gridwise/react',
+      install: 'npm install @gridwise/react',
+      file: 'PeopleGrid.jsx',
+      language: 'jsx',
+      links: gwLinks('@gridwise/react', 'react-gridwise'),
+      badges: gwBadges('@gridwise/react', 'react-gridwise'),
+      snippet: `import { DataGrid } from '@gridwise/react';
 import '@gridwise/react/styles.css';
 
 const columns = [
@@ -180,11 +193,119 @@ export function PeopleGrid({ people }) {
       data={people}
       getRowId={(row) => row.id}
       height={420}
+      fitColumns
       selectionMode="multiple"
       checkboxSelection
     />
   );
 }`,
+    },
+    {
+      framework: 'Vue',
+      packageName: '@gridwise/vue',
+      install: 'npm install @gridwise/vue',
+      file: 'PeopleGrid.vue',
+      language: 'markup',
+      links: gwLinks('@gridwise/vue', 'vue-gridwise'),
+      badges: gwBadges('@gridwise/vue', 'vue-gridwise'),
+      snippet: `<script setup>
+import { DataGrid } from '@gridwise/vue';
+import '@gridwise/vue/styles.css';
+
+defineProps({ people: Array });
+
+const columns = [
+  { accessorKey: 'name', header: 'Name' },
+  { accessorKey: 'age', header: 'Age', meta: { dataType: 'number' } },
+  { accessorKey: 'department', header: 'Department',
+    meta: { filterType: 'set' } },
+];
+</script>
+
+<template>
+  <DataGrid
+    :columns="columns"
+    :data="people"
+    :get-row-id="(row) => row.id"
+    :height="420"
+    fit-columns
+    selection-mode="multiple"
+    checkbox-selection
+  />
+</template>`,
+    },
+    {
+      framework: 'Svelte',
+      packageName: '@gridwise/svelte',
+      install: 'npm install @gridwise/svelte',
+      file: 'PeopleGrid.svelte',
+      language: 'markup',
+      links: gwLinks('@gridwise/svelte', 'svelte-gridwise'),
+      badges: gwBadges('@gridwise/svelte', 'svelte-gridwise'),
+      snippet: `<script>
+  import { DataGrid } from '@gridwise/svelte';
+  import '@gridwise/svelte/styles.css';
+
+  let { people } = $props();
+
+  const columns = [
+    { accessorKey: 'name', header: 'Name' },
+    { accessorKey: 'age', header: 'Age', meta: { dataType: 'number' } },
+    { accessorKey: 'department', header: 'Department',
+      meta: { filterType: 'set' } },
+  ];
+</script>
+
+<DataGrid
+  {columns}
+  data={people}
+  getRowId={(row) => row.id}
+  height={420}
+  fitColumns
+  selectionMode="multiple"
+  checkboxSelection
+/>`,
+    },
+    {
+      framework: 'Angular',
+      packageName: '@gridwise/angular',
+      install: 'ng add @gridwise/angular',
+      file: 'people-grid.ts',
+      language: 'typescript',
+      links: gwLinks('@gridwise/angular', 'angular-gridwise'),
+      badges: gwBadges('@gridwise/angular', 'angular-gridwise'),
+      snippet: `import { Component, input } from '@angular/core';
+import { DataGrid, type GridColumnDef } from '@gridwise/angular';
+
+interface Person { id: string; name: string; age: number; department: string; }
+
+@Component({
+  selector: 'app-people-grid',
+  imports: [DataGrid],
+  template: \`
+    <gw-data-grid
+      [columns]="columns"
+      [data]="people()"
+      [getRowId]="getRowId"
+      [height]="420"
+      [fitColumns]="true"
+      selectionMode="multiple"
+      [checkboxSelection]="true"
+    />
+  \`,
+})
+export class PeopleGrid {
+  readonly people = input.required<Person[]>();
+  protected readonly columns: GridColumnDef<Person>[] = [
+    { accessorKey: 'name', header: 'Name' },
+    { accessorKey: 'age', header: 'Age', meta: { dataType: 'number' } },
+    { accessorKey: 'department', header: 'Department',
+      meta: { filterType: 'set' } },
+  ];
+  protected readonly getRowId = (row: Person) => row.id;
+}`,
+    },
+  ],
 }
 
 export const projectCategories = ['All', 'Backend', 'Full-stack', 'DevOps']
